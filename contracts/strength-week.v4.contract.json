@@ -1,0 +1,108 @@
+{
+  "contract_version": "strength-week.v4",
+  "generated_by_skill": "motor-forca",
+  "required": [
+    "contract_version",
+    "generated_by_skill",
+    "profile_id",
+    "athlete_id",
+    "athleteName",
+    "week_start",
+    "running_week_ref",
+    "decisions",
+    "conferencia",
+    "volume_semana",
+    "ambientes",
+    "equipamentos_nao_confirmados",
+    "assumed_gaps",
+    "routines",
+    "validation_status"
+  ],
+  "decisions": [
+    "foco",
+    "motivo",
+    "estado_semana",
+    "distribuicao",
+    "progressao",
+    "limitacoes"
+  ],
+  "focos": [
+    "força máxima",
+    "pliometria",
+    "qualidade de movimento",
+    "combinado",
+    "isométricos"
+  ],
+  "estados_semana": [
+    "Desenvolver",
+    "Manter",
+    "Dose mínima"
+  ],
+  "conferencias": [
+    "APROVADO",
+    "ADAPTADO",
+    "PRECISA DE DECISÃO"
+  ],
+  "blocks_publication": [
+    "PRECISA DE DECISÃO"
+  ],
+  "running_week_unverified": "nao_verificado",
+  "exercise_required": [
+    "name",
+    "bloco",
+    "series",
+    "reps",
+    "carga",
+    "intervalo",
+    "equipamentos"
+  ],
+  "publication": [
+    "validation_status: passed",
+    "approval.status: approved",
+    "approval.approved_by",
+    "approval.approved_at",
+    "preflight.ok",
+    "conferencia != PRECISA DE DECISÃO",
+    "preflight.content_hash == conteúdo atual",
+    "approval.approved_at >= preflight.at"
+  ],
+  "blocos": [
+    "aquecimento",
+    "potencia",
+    "forca_principal",
+    "forca_complementar",
+    "suporte",
+    "finalizacao"
+  ],
+  "workout_required": [
+    "name",
+    "ambiente",
+    "disponibilidade_min",
+    "duracao_estimada_min",
+    "coerencia",
+    "exercises"
+  ],
+  "coerencia": [
+    "objetivo",
+    "cobertura",
+    "dose",
+    "aproveitamento",
+    "corrida"
+  ],
+  "reducao_exige_motivo_abaixo_de": 0.66,
+  "carga_max_chars": 35,
+  "equipamento_sempre_disponivel": [
+    "peso corporal"
+  ],
+  "library": {
+    "contract_version": "strength-library.v1",
+    "required": [
+      "contract_version",
+      "generated_by_skill",
+      "profile_id",
+      "folder",
+      "models",
+      "validation_status"
+    ]
+  }
+}

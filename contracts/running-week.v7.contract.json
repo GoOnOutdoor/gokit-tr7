@@ -1,0 +1,96 @@
+{
+  "contract_version": "running-week.v7",
+  "generated_by_skill": "motor-corrida",
+  "required": [
+    "contract_version",
+    "generated_by_skill",
+    "profile_id",
+    "athlete_id",
+    "athlete_name",
+    "treinus_user_token",
+    "week_start",
+    "microcycle",
+    "decisions",
+    "training_days",
+    "training_days_source",
+    "assumed_gaps",
+    "coach_decisions",
+    "workouts",
+    "validation_status"
+  ],
+  "microcycles": [
+    "Base",
+    "Ordinário",
+    "Estabilizador",
+    "Choque",
+    "Polimento",
+    "Competitivo",
+    "Regenerativo"
+  ],
+  "decisions": [
+    "estado",
+    "direcao",
+    "dose",
+    "estimulos",
+    "montagem"
+  ],
+  "training_days_sources": [
+    "coach",
+    "historico"
+  ],
+  "workout_required": [
+    "date",
+    "order",
+    "modality",
+    "type",
+    "course",
+    "terreno",
+    "rpe",
+    "briefing",
+    "segments",
+    "prescription_metric"
+  ],
+  "zones": [
+    "Z1",
+    "Z2",
+    "Z3",
+    "Z4",
+    "Z5"
+  ],
+  "prescription_metrics": [
+    "pace",
+    "undefined"
+  ],
+  "briefing_max_lines": 3,
+  "publication": [
+    "validation_status: passed",
+    "approval.status: approved",
+    "approval.approved_by",
+    "approval.approved_at",
+    "preflight.ok"
+  ],
+  "terrenos": {
+    "controlado": [
+      "pace",
+      "undefined"
+    ],
+    "trilha": [
+      "undefined"
+    ],
+    "rampa": [
+      "undefined"
+    ]
+  },
+  "rpe_range": [
+    0,
+    10
+  ],
+  "zones_legacy_a": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+  ]
+}

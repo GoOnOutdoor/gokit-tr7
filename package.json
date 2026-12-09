@@ -1,0 +1,30 @@
+{
+  "name": "gokit-tr7",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motores de corrida e força para treinadores",
+  "type": "module",
+  "engines": {
+    "node": ">=22.3.0 <25.0.0"
+  },
+  "scripts": {
+    "harness": "node scripts/harness/check-syntax.js && node scripts/harness/smoke-imports.js",
+    "instalar": "node scripts/instalar.js",
+    "verificar": "node scripts/verificar.js",
+    "motor:corrida": "node skills/motor-corrida/index.js",
+    "motor:forca": "node skills/motor-forca/index.js",
+    "validate:running-contract": "node scripts/validate-running-contract.js",
+    "validate:mfit-contract": "node scripts/validate-mfit-contract.js",
+    "atualizar": "node scripts/atualizar.js",
+    "vincular": "node scripts/vincular.js",
+    "alunos": "node scripts/alunos.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "dotenv": "^17.4.1",
+    "playwright-core": "^1.49.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true
+  }
+}

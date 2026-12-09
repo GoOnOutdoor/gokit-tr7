@@ -1,0 +1,7 @@
+.env
+.env.local
+data/
+state/
+output/
+logs/
+node_modules/

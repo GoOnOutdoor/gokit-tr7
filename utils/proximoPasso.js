@@ -1,0 +1,45 @@
+// A última coisa que todo comando dos motores diz: o que fazer agora. O agente fraco lê isto
+// em vez de deduzir o fluxo.
+const PASSO_ERRO = 'leia o erro acima, diga ao treinador em uma frase o que houve e pare. Se o erro for de aluno, confira com npm run alunos. Não tente consertar sozinho; a lista de comandos está no AGENTS.md.';
+
+function publicar({ comando, arquivo, confirm, resultado }) {
+  if (!confirm) {
+    return 'mostre ao treinador o resumo das decisões e dos treinos. Pergunte: "Posso publicar?". Só com o "sim" dele: preencha approval no Artefato e rode '
+      + `${comando} publicar ${arquivo} --confirm. Qualquer mudança no Artefato volta para a simulação.`;
+  }
+  if (resultado.ok === false) return 'diga ao treinador que NÃO publicou, mostre o motivo acima e pare. Não tente de novo sem ele pedir.';
+  return 'diga ao treinador o que foi conferido na plataforma (veja publication). Se o aluno também faz força e esta era a corrida, siga para o motor-forca.';
+}
+
+function apagar({ comando, argv, confirm, resultado }) {
+  if (resultado.ok === false) return 'diga ao treinador que NÃO apagou tudo, mostre not_deleted e pare.';
+  if (!confirm) return `mostre ao treinador o que seria apagado (would_delete). Pergunte: "Posso apagar?". Só com o "sim": rode de novo o mesmo comando com --confirm (${comando} ${argv.join(' ')} --confirm).`;
+  return 'diga ao treinador o que foi apagado e peça o que ele quer fazer agora.';
+}
+
+export function proximoPasso({ motor, argv, resultado }) {
+  const comando = `npm run motor:${motor} --`;
+  const [nome, arquivo] = argv.filter((arg) => !arg.startsWith('--'));
+  const confirm = argv.includes('--confirm');
+  if (nome === 'contexto') {
+    return `escreva o Artefato no caminho de artifact_path, no formato da seção "Operação" do skills/motor-${motor === 'corrida' ? 'corrida' : 'forca'}/SKILL.md. Depois rode ${comando} validar <caminho>.`;
+  }
+  if (nome === 'validar') {
+    return resultado.ok
+      ? `rode ${comando} publicar ${arquivo} (simulação, não envia nada ao aluno).`
+      : `corrija no Artefato cada item de errors e rode ${comando} validar ${arquivo} de novo. Nunca pule o validar.`;
+  }
+  if (nome === 'publicar') return publicar({ comando, arquivo, confirm, resultado });
+  if (nome === 'apagar-treinos' || nome === 'apagar-rotinas') return apagar({ comando, argv, confirm, resultado });
+  if (nome === 'equipamentos') return `com os equipamentos conferidos, rode ${comando} contexto --athlete-id=<id>.`;
+  if (nome === 'magmafit-login') {
+    return resultado.ok === false
+      ? 'mostre o erro ao treinador e pare.'
+      : 'se um código foi enviado, peça o código ao treinador (chega no WhatsApp) e rode npm run motor:forca -- magmafit-login --codigo=<código>. Se a sessão foi gravada, rode npm run verificar.';
+  }
+  return PASSO_ERRO;
+}
+
+export function proximoPassoDeErro() {
+  return PASSO_ERRO;
+}
