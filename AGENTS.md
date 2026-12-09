@@ -38,8 +38,9 @@ Estas regras valem no Windows e vencem as outras se houver conflito.
 
 ## Primeira vez (pasta sem `.env`)
 
-1. Pergunte ao treinador, uma coisa por vez: o e-mail do Treinus, a senha do Treinus, o e-mail do MagmaFit da equipe e o endereço do Treinus da equipe (o que aparece na barra do navegador quando ele entra no Treinus; termina em treinus.com.br).
-2. Rode `npm run instalar -- --treinus-email=<e-mail> --treinus-senha=<senha> --magmafit-email=<e-mail> --treinus-url=<endereço>`. Você não tem terminal interativo, por isso os valores vão no comando. No Windows, siga a seção "No Windows" no lugar deste comando.3. Leia a última linha. Se for `pronto_para_usar: true`, vá para o passo 5. Se começar com `pronto_para_usar: false`, leia o problema e a correção.
+1. Pergunte ao treinador, uma coisa por vez: o e-mail do Treinus e a senha do Treinus. A mensagem que ele colou pode trazer "Dados da equipe" (endereço do Treinus e e-mail do MagmaFit): use esses e não pergunte de novo. O que a mensagem não trouxe, pergunte: o e-mail do MagmaFit da equipe e o endereço do Treinus da equipe (o que aparece na barra do navegador quando ele entra no Treinus; termina em treinus.com.br).
+2. Rode `npm run instalar -- --treinus-email=<e-mail> --treinus-senha=<senha> --magmafit-email=<e-mail> --treinus-url=<endereço>`. Você não tem terminal interativo, por isso os valores vão no comando. No Windows, siga a seção "No Windows" no lugar deste comando.
+3. Leia a última linha. Se for `pronto_para_usar: true`, vá para o passo 5. Se começar com `pronto_para_usar: false`, leia o problema e a correção.
 4. Faltou o código do MagmaFit: o instalador acabou de pedir e ele chega no WhatsApp do treinador. Peça o código e rode `npm run instalar -- --magmafit-codigo=<código>` (os outros valores já estão salvos). Senha do Treinus errada: peça a certa e repita o passo 2. Não peça outro código antes de 10 minutos.
 5. Rode `npm run verificar`. Precisa terminar com `pronto_para_usar: true`. Se não, faça só a correção que ele indicar.
 6. Faça o "Teste final".
@@ -79,7 +80,7 @@ Cada comando termina dizendo o "Próximo passo". Faça o que ele disser.
 
 Objetivo: provar que tudo funciona, com 1 semana de corrida e 1 semana de força.
 
-1. Peça um aluno ao treinador: "Qual aluno posso usar para testar?"
+1. Peça um aluno ao treinador: "Qual aluno posso usar para testar, e em quais dias da semana ele treina corrida e força?"
 2. Rode `npm run alunos`. Aluno não está na lista: `npm run vincular -- --nome="<nome>"`.
 3. Monte 1 semana de corrida da semana que vem, até a simulação (`publicar` sem `--confirm`).
 4. Monte 1 semana de força da mesma semana, até a simulação.
