@@ -6,7 +6,7 @@ Fale em português, frases curtas, sem termo técnico. Faça só o que está aqu
 ## Regras que nunca mudam
 
 1. Rode só os comandos da seção "Comandos". Nenhum outro.
-2. Não escreva script. Não mude arquivo .js nem package.json.
+2. Não escreva script (nem python, nem node) e não mude arquivo .js nem package.json. Para ler arquivo grande, use a ferramenta de leitura de arquivo.
 3. O único arquivo que você escreve é o treino (Artefato), no formato do SKILL.md do motor. Nenhum outro JSON.
 4. Nunca publique sem o "sim" do treinador, dito nesta conversa. Sem o "sim", nunca use `--confirm`.
 5. Só mexa em aluno que aparece em `npm run alunos`. Aluno que não aparece: `npm run vincular`.
@@ -69,7 +69,7 @@ Cada comando termina dizendo o "Próximo passo". Faça o que ele disser.
 
 1. Pergunte ao treinador: qual aluno, qual semana (segunda-feira) e quais dias ele treina.
 2. Rode `npm run alunos` e pegue o `id` do aluno.
-3. Corrida primeiro. Leia `skills/motor-corrida/SKILL.md` inteiro. Siga a seção "Operação" no fim dele, passo a passo.
+3. Corrida primeiro. Leia `skills/motor-corrida/SKILL.md` inteiro. Siga a seção "Operação" no fim dele, passo a passo. O `contexto` imprime um JSON grande: não corte com `head` ou `tail` (o começo traz o `artifact_path`); leia a saída inteira.
 4. Depois a força. Leia `skills/motor-forca/SKILL.md` inteiro. Siga a seção "Operação" no fim dele. Na primeira força do aluno, pergunte ao treinador os equipamentos da academia e grave com `equipamentos`.
 5. Antes de publicar, mostre ao treinador o resumo: foco, motivo, distribuição e as sessões. Pergunte: "Posso publicar?"
 6. Só com o "sim": preencha `approval` no Artefato e rode `publicar --confirm`.
@@ -83,7 +83,7 @@ Objetivo: provar que tudo funciona, com 1 semana de corrida e 1 semana de força
 1. Peça um aluno ao treinador: "Qual aluno posso usar para testar, e em quais dias da semana ele treina corrida e força?"
 2. Rode `npm run alunos`. Aluno não está na lista: `npm run vincular -- --nome="<nome>"`.
 3. Monte 1 semana de corrida da semana que vem, até a simulação (`publicar` sem `--confirm`).
-4. Monte 1 semana de força da mesma semana, até a simulação.
+4. Monte 1 semana de força da mesma semana, até a simulação. Nos passos 3 e 4 ignore o "Posso publicar?" do Próximo passo: pergunte só no passo 5, com as duas semanas prontas.
 5. Mostre os dois resumos. Avise: "Se eu publicar, o aluno vê o treino no app. Posso publicar?"
 6. Só com o "sim": publique com `--confirm`. Sem o "sim": pare na simulação e não publique.
 7. Termine sempre dizendo, mesmo sem publicar: o que foi montado, se publicou ou não, e que o ambiente está pronto para ele montar treinos.
