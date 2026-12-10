@@ -57,5 +57,9 @@ if (verificacao.status !== 0) {
   falhar('O verificar achou um problema.', 'faça a correção que o verificar indicou acima e rode npm run verificar de novo.');
 }
 
-if (hash('AGENTS.md') !== antes.instrucao) console.log('O AGENTS.md mudou nesta atualização. Leia ele de novo antes de continuar.');
-console.log('Próximo passo: siga o AGENTS.md. Tudo pronto: pergunte ao treinador o que ele quer montar.');
+if (hash('AGENTS.md') !== antes.instrucao) {
+  console.log('O AGENTS.md mudou nesta atualização.');
+  console.log('Próximo passo: leia o AGENTS.md inteiro de novo, agora, antes de responder ao treinador. Depois pergunte o que ele quer montar.');
+} else {
+  console.log('Próximo passo: siga o AGENTS.md. Tudo pronto: pergunte ao treinador o que ele quer montar.');
+}
