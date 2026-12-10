@@ -1,6 +1,13 @@
 const PASSO_ERRO = 'leia o erro acima, diga ao treinador em uma frase o que houve e pare. Se o erro for de aluno, confira com npm run alunos. Não tente consertar sozinho; a lista de comandos está no AGENTS.md.';
 
-function publicar({ comando, arquivo, confirm, resultado }) {
+function publicar({ motor, comando, arquivo, confirm, resultado }) {
+  if (!confirm && resultado.ok === false) {
+    const nomes = motor === 'forca'
+      ? 'Exercício que não existe na biblioteca: troque pelo nome exato de um dos "parecidos" que serve ao equipamento do aluno, ou procure com '
+        + `${comando} exercicios --busca="<exercício>". Não peça ao treinador para cadastrar exercício. `
+      : '';
+    return `a simulação falhou: corrija no Artefato cada item de result.problems. ${nomes}Depois rode ${comando} validar ${arquivo} e simule de novo.`;
+  }
   if (!confirm) {
     return 'mostre ao treinador o resumo das decisões e dos treinos. Pergunte: "Posso publicar?". Só com o "sim" dele: preencha approval no Artefato e rode '
       + `${comando} publicar ${arquivo} --confirm. Qualquer mudança no Artefato volta para a simulação.`;
@@ -27,8 +34,9 @@ export function proximoPasso({ motor, argv, resultado }) {
       ? `rode ${comando} publicar ${arquivo} (simulação, não envia nada ao aluno).`
       : `corrija no Artefato cada item de errors e rode ${comando} validar ${arquivo} de novo. Nunca pule o validar.`;
   }
-  if (nome === 'publicar') return publicar({ comando, arquivo, confirm, resultado });
+  if (nome === 'publicar') return publicar({ motor, comando, arquivo, confirm, resultado });
   if (nome === 'apagar-treinos' || nome === 'apagar-rotinas') return apagar({ comando, argv, confirm, resultado });
+  if (nome === 'exercicios') return 'use no Artefato o nome exatamente como aparece em exercicios; se nenhum servir, busque com outras palavras.';
   if (nome === 'equipamentos') return `com os equipamentos conferidos, rode ${comando} contexto --athlete-id=<id>.`;
   if (nome === 'magmafit-login') {
     return resultado.ok === false

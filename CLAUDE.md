@@ -58,6 +58,7 @@ Estas regras valem no Windows e vencem as outras se houver conflito.
 - `npm run motor:corrida -- apagar-treinos --athlete-id=<id> --dates=AAAA-MM-DD,...`: só simula. Com `--confirm`, apaga.
 - `npm run motor:forca -- contexto --athlete-id=<id> [--week-start=AAAA-MM-DD]`
 - `npm run motor:forca -- equipamentos --athlete-id=<id>`: mostra os equipamentos. Para gravar, veja o SKILL.md de força.
+- `npm run motor:forca -- exercicios --busca="remada unilateral halter"`: nomes exatos da biblioteca do MagmaFit. Todo exercício do Artefato de força usa um nome desta lista.
 - `npm run motor:forca -- validar <arquivo>`
 - `npm run motor:forca -- publicar <arquivo>`: só simula. Com `--confirm`, publica.
 - `npm run motor:forca -- apagar-rotinas --athlete-id=<id> --routine-ids=<ids>`: só simula. Com `--confirm`, apaga.

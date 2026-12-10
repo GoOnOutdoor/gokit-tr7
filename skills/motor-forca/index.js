@@ -8,6 +8,7 @@ import { strengthWeekErrors, validateStrengthPrescriptionContract } from '../../
 import { openEquipmentStore } from '../../utils/equipmentStore.js';
 import { createQueryReaders } from '../../utils/athlete-query-readers.js';
 import { createMagmafitClient, loginMagmafit, requestMagmafitCode } from '../../utils/magmafitHttp.js';
+import { buscarExercicios } from '../../api/providers/magmafit.js';
 import { fromRoot } from '../../utils/projectRoot.js';
 import {
   addDays,
@@ -28,6 +29,7 @@ const USAGE = `Uso:
   node skills/motor-forca/index.js publicar <artefato.json> [--confirm]
   node skills/motor-forca/index.js apagar-rotinas --athlete-id=<uuid> --routine-ids=<id,id> [--confirm]
   node skills/motor-forca/index.js magmafit-login [--codigo=<código do e-mail>]
+  node skills/motor-forca/index.js exercicios --busca="remada unilateral halter"
   node skills/motor-forca/index.js equipamentos --athlete-id=<uuid> [--ambiente=<nome> --tipo=<tipo> --dias=terça,quinta --itens="halteres até 30 kg;banco" --confirmado-por=<coach>]`;
 
 function readEnvironments(profileId, athleteId) {
@@ -59,6 +61,13 @@ async function equipamentos(argv, args) {
   } finally {
     store.close();
   }
+}
+
+// Nomes exatos da biblioteca da equipe no MagmaFit, para o Artefato não chutar nome.
+async function exercicios(argv, args) {
+  if (!args.busca || args.busca === true) throw new Error('--busca="<exercício>" obrigatório');
+  const nomes = (await createMagmafitClient({ profileId: profileIdFrom(argv) }).exercises()).map((e) => e.Name);
+  return { ok: true, busca: args.busca, exercicios: buscarExercicios(args.busca, nomes, 15) };
 }
 
 function readOptional(file) {
@@ -183,6 +192,7 @@ export async function main(argv) {
       : requestMagmafitCode();
   }
   if (command === 'equipamentos') return equipamentos(argv, args);
+  if (command === 'exercicios') return exercicios(argv, args);
   if (command === 'validar') {
     const errors = strengthWeekErrors(readJson(file), { publication: args.publication === true });
     return { ok: errors.length === 0, errors };

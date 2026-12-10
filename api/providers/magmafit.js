@@ -14,6 +14,30 @@ const METHOD = {
 const GOAL = 'Força';
 
 const norm = (value) => String(value ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const PALAVRAS_VAZIAS = new Set(['c', 'com', 'de', 'da', 'do', 'das', 'dos', 'em', 'e', 'na', 'no', 'para', 'a', 'o']);
+const palavras = (value) => norm(value).split(/[^a-z0-9]+/)
+  .filter((w) => w && !PALAVRAS_VAZIAS.has(w))
+  .map((w) => w.replace(/(?<=.{4})es$/, '').replace(/(?<=.{3})s$/, ''))
+  .map((w) => (w === 'romeno' ? 'rdl' : w));
+const casa = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a)));
+
+// O agente escreve "Remada unilateral com halteres"; a biblioteca tem "Remada Unilateral c/ Halter".
+export function buscarExercicios(busca, nomes, limite = 5) {
+  const alvo = palavras(busca);
+  if (!alvo.length) return [];
+  const minimo = Math.ceil(alvo.length / 2);
+  return nomes
+    .map((nome) => {
+      const doNome = palavras(nome);
+      const acertos = alvo.filter((w) => doNome.some((n) => casa(w, n))).length;
+      return { nome, acertos, sobra: doNome.length - acertos };
+    })
+    .filter((r) => r.acertos >= minimo || (r.acertos > 0 && r.sobra === 0))
+    .sort((a, b) => b.acertos - a.acertos || a.sobra - b.sobra || a.nome.localeCompare(b.nome))
+    .slice(0, limite)
+    .map((r) => r.nome);
+}
+
 // O app grava meia-noite de Brasília como 03:00 UTC.
 const magmaDate = (iso) => `${iso}T03:00:00`;
 
@@ -80,7 +104,10 @@ export function buildPlan({ artifact, entry, library, methods, goalId }) {
       ExerciseCombinations: block.items.map((exercise, e) => {
         const where = `${workout.name} › ${exercise.name}`;
         const lib = library.get(norm(exercise.name));
-        if (!lib) problems.push(`${where}: exercício não existe na biblioteca da equipe no MagmaFit (exercício do catálogo do app não vale)`);
+        if (!lib) {
+          const parecidos = buscarExercicios(exercise.name, [...library.values()].map((x) => x.Name), 3);
+          problems.push(`${where}: exercício não existe na biblioteca da equipe no MagmaFit (exercício do catálogo do app não vale)${parecidos.length ? `; parecidos: ${parecidos.map((n) => `"${n}"`).join(', ')}` : ''}`);
+        }
         const parsed = parseReps(exercise.reps);
         if (!parsed) problems.push(`${where}: reps "${exercise.reps}" fora do formato "N x valor"`);
         const type = lib?.Type ?? '';
