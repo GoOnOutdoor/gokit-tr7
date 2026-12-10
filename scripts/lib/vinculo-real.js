@@ -1,4 +1,4 @@
-// Ligações reais do vínculo: lista de alunos do Treinus (treinador logado) e do MagmaFit (conta da equipe).
+// Ligações reais do vínculo: alunos do Treinus do treinador logado (principal ou auxiliar) e do MagmaFit (conta da equipe).
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -19,7 +19,8 @@ export function depsVinculoReais(raiz) {
       const { getStatePath } = await carregar('utils/sessionManager.js');
       const profileId = (await repositorio()).profileId();
       const client = await ensureTreinusHttpSession({ profileId, statePath: getStatePath('treinus', profileId) });
-      const resposta = await client.get('/Admin/Athlete/GetActiveAthletes');
+      // A lista de admin (GetActiveAthletes) dá HTTP 500 para treinador sem papel de administrador.
+      const resposta = await client.get('/Coach/SheetGrid/GetMyAthletes');
       if (resposta.status !== 200 || !Array.isArray(resposta.json?.data)) {
         throw new Error(`O Treinus não devolveu a lista de alunos (HTTP ${resposta.status})`);
       }
