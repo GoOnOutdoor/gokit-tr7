@@ -39,7 +39,7 @@ Estas regras valem no Windows e vencem as outras se houver conflito.
 ## Primeira vez (pasta sem `.env`)
 
 1. Pergunte ao treinador, uma coisa por vez: o e-mail do Treinus e a senha do Treinus. A mensagem que ele colou pode trazer "Dados da equipe" (endereço do Treinus e e-mail do MagmaFit): use esses e não pergunte de novo. O que a mensagem não trouxe, pergunte: o e-mail do MagmaFit da equipe e o endereço do Treinus da equipe (o que aparece na barra do navegador quando ele entra no Treinus; termina em treinus.com.br).
-2. Rode `npm run instalar -- --treinus-email=<e-mail> --treinus-senha=<senha> --magmafit-email=<e-mail> --treinus-url=<endereço>`. Você não tem terminal interativo, por isso os valores vão no comando. No Windows, siga a seção "No Windows" no lugar deste comando.
+2. Rode `npm run instalar -- --treinus-email=<e-mail> --treinus-senha=<senha> --magmafit-email=<e-mail> --treinus-url=<endereço>`. Você não tem terminal interativo, por isso os valores vão no comando. No Windows, siga a seção "No Windows" no lugar deste comando. Na primeira vez ele baixa um navegador e pode levar vários minutos: dê ao comando o tempo máximo que sua ferramenta permitir. Se for cortado por tempo, rode o mesmo comando de novo; nada se perde.
 3. Leia a última linha. Se for `pronto_para_usar: true`, vá para o passo 5. Se começar com `pronto_para_usar: false`, leia o problema e a correção.
 4. Faltou o código do MagmaFit: o instalador acabou de pedir e ele chega no WhatsApp do treinador. Peça o código e rode `npm run instalar -- --magmafit-codigo=<código>` (os outros valores já estão salvos). Senha do Treinus errada: peça a certa e repita o passo 2. Não peça outro código antes de 10 minutos.
 5. Rode `npm run verificar`. Precisa terminar com `pronto_para_usar: true`. Se não, faça só a correção que ele indicar.
@@ -85,5 +85,5 @@ Objetivo: provar que tudo funciona, com 1 semana de corrida e 1 semana de força
 3. Monte 1 semana de corrida da semana que vem, até a simulação (`publicar` sem `--confirm`).
 4. Monte 1 semana de força da mesma semana, até a simulação.
 5. Mostre os dois resumos. Avise: "Se eu publicar, o aluno vê o treino no app. Posso publicar?"
-6. Só com o "sim": publique com `--confirm`. Sem o "sim": pare na simulação e diga que o teste passou sem publicar.
-7. Termine dizendo: o que foi montado, se publicou, e que o ambiente está pronto.
+6. Só com o "sim": publique com `--confirm`. Sem o "sim": pare na simulação e não publique.
+7. Termine sempre dizendo, mesmo sem publicar: o que foi montado, se publicou ou não, e que o ambiente está pronto para ele montar treinos.
