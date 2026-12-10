@@ -1,6 +1,5 @@
-// Roteiro do `npm run instalar` e do `npm run verificar`. Só módulos do Node no topo: o instalador
-// roda antes de existir node_modules. O que toca rede, navegador e npm entra por `deps`
-// (instalacao-real.js) para o roteiro ser testável sem nada disso.
+// Só módulos do Node no topo: o instalador roda antes de existir node_modules.
+// Rede, navegador e npm entram por `deps` (instalacao-real.js) para o roteiro ser testável.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -44,7 +43,7 @@ export function gravarEnv(arquivo, valores) {
   fs.chmodSync(arquivo, 0o600);
 }
 
-// O endereço da equipe no Treinus não vai no código do pacote: o treinador informa e ele fica só no .env.
+// O endereço da equipe no Treinus não vai no código do pacote, que é público: fica só no .env.
 export function loginUrlDoTreinus(digitado) {
   try {
     const url = new URL(/^https?:\/\//i.test(digitado) ? digitado : `https://${digitado}`);
@@ -65,8 +64,8 @@ function versaoNodeOk(versao) {
   return (maior === 22 && menor >= 3) || (maior > 22 && maior < 25);
 }
 
-function falha(problema, correcao) {
-  return { pronto: false, problema, correcao };
+function falha(problema, correcao, proximo) {
+  return { pronto: false, problema, correcao, proximo };
 }
 
 function textoFinal(resultado) {
@@ -76,8 +75,8 @@ function textoFinal(resultado) {
 }
 
 function encerrar(escrever, resultado, proximoPasso) {
-  if (resultado.pronto) escrever(`proximo_passo: ${proximoPasso}`);
-  else escrever(`proximo_passo: corrija o problema acima e rode de novo ${proximoPasso.includes('verificar') ? 'npm run verificar' : 'npm run instalar'}.`);
+  const passo = resultado.pronto ? proximoPasso : resultado.proximo ?? `corrija o problema acima e rode de novo ${proximoPasso.includes('verificar') ? 'npm run verificar' : 'npm run instalar'}.`;
+  escrever(`proximo_passo: ${passo}`);
   escrever(textoFinal(resultado));
   return resultado;
 }
@@ -162,7 +161,6 @@ async function entrarNoTreinus({ deps, valores, guardadas, profileId, raiz, argv
       atual = { ...atual, treinusEmail: refeitas.valores.treinusEmail, treinusSenha: refeitas.valores.treinusSenha };
     }
   }
-  return { ok: false, traducao: { problema: 'o Treinus não aceitou o login' } };
 }
 
 async function entrarNoMagmafit({ deps, raiz, profileId, email, argv, env, perguntar, escrever }) {
@@ -207,14 +205,8 @@ async function entrarNoMagmafit({ deps, raiz, profileId, email, argv, env, pergu
       codigo = undefined;
     }
   }
-  return { ok: false, problema: 'o código do MagmaFit não foi aceito', correcao: 'rode npm run instalar de novo' };
 }
 
-/**
- * Instala o necessário e confere os dois logins. Sem terminal (`perguntar` nulo), os valores têm de vir
- * por flags (`--treinus-email=`, `--treinus-senha=`, `--magmafit-email=`, `--magmafit-codigo=`) ou pelas
- * variáveis TREINUS_EMAIL, TREINUS_PASSWORD, MAGMAFIT_EMAIL e MAGMAFIT_CODIGO; o que faltar vira o problema.
- */
 export async function instalar({ raiz, argv = [], env = {}, perguntar = null, deps, escrever = console.log }) {
   const ok = (texto) => escrever(`[ok] ${texto}`);
   const parar = (problema, correcao) => encerrar(escrever, falha(problema, correcao), 'npm run instalar');
@@ -277,26 +269,26 @@ export async function instalar({ raiz, argv = [], env = {}, perguntar = null, de
   return encerrar(escrever, { pronto: true }, 'rode npm run verificar para conferir tudo e depois siga o AGENTS.md (vincular o primeiro aluno).');
 }
 
-/** Confere tudo sem perguntar nada; para no primeiro problema. */
 export async function verificar({ raiz, deps, escrever = console.log }) {
-  const parar = (problema, correcao) => encerrar(escrever, falha(problema, correcao), 'npm run verificar');
+  const parar = (problema, correcao, proximo) => encerrar(escrever, falha(problema, correcao, proximo), 'npm run verificar');
   const ok = (texto) => escrever(`[ok] ${texto}`);
   const instalador = 'rode npm run instalar';
+  const paraInstalar = (problema) => parar(problema, instalador, `${instalador} (se a pasta é nova, siga a seção "Primeira vez" do AGENTS.md) e depois rode npm run verificar.`);
 
   const versao = deps.versaoNode();
   if (!versaoNodeOk(versao)) return parar(`o Node ${versao} não serve (precisa do 22.3 até o 24)`, CORRECAO_NODE);
   ok(`Node ${versao}`);
 
-  if (!await deps.dependenciasOk()) return parar('faltam as dependências do pacote', `${instalador}`);
+  if (!await deps.dependenciasOk()) return paraInstalar('faltam as dependências do pacote');
   ok('Dependências instaladas');
 
   const env = lerEnv(ARQUIVO_ENV(raiz));
   const faltando = ['TREINUS_EMAIL', 'TREINUS_PASSWORD', 'TREINUS_LOGIN_URL', 'MAGMAFIT_EMAIL'].filter((chave) => !env[chave]);
-  if (!fs.existsSync(ARQUIVO_ENV(raiz))) return parar('não existe o arquivo .env com os logins', `${instalador}`);
-  if (faltando.length) return parar(`o .env está sem ${faltando.join(', ')}`, `${instalador}`);
+  if (!fs.existsSync(ARQUIVO_ENV(raiz))) return paraInstalar('não existe o arquivo .env com os logins');
+  if (faltando.length) return paraInstalar(`o .env está sem ${faltando.join(', ')}`);
   ok('Arquivo .env completo');
 
-  if (!await deps.chromiumOk()) return parar('o navegador do login do Treinus não está baixado', `${instalador}`);
+  if (!await deps.chromiumOk()) return paraInstalar('o navegador do login do Treinus não está baixado');
   ok('Navegador do login pronto');
 
   const profileId = await deps.perfil();

@@ -54,7 +54,8 @@ if (hash('package-lock.json') !== antes.lock || !fs.existsSync(path.join(RAIZ, '
 
 const verificacao = npm('run', 'verificar');
 if (verificacao.status !== 0) {
-  falhar('O verificar achou um problema.', 'faça a correção que o verificar indicou acima e rode npm run verificar de novo.');
+  falhar('O verificar achou um problema.',
+    'faça a correção que o verificar indicou acima e rode npm run verificar de novo. Se ele mandou rodar npm run instalar, é a primeira vez nesta pasta: siga a seção "Primeira vez" do AGENTS.md.');
 }
 
 if (hash('AGENTS.md') !== antes.instrucao) {

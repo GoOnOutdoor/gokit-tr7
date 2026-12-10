@@ -1,7 +1,4 @@
-/**
- * Fonte de identidade e ciclos do analyze-athlete no pacote do treinador: cadastro local no
- * lugar do repositório central, e macros/micros lidos ao vivo do Treinus no lugar do espelho.
- */
+// Fonte de identidade e ciclos do analyze-athlete neste pacote: não há repositório central nem espelho de ciclos.
 import { createLocalAthleteRepository, ensureLocalProfileId } from '../../utils/localAthletes.js';
 import { fetchLiveTreinusSnapshot } from '../../utils/treinusLive.js';
 import { fromRoot } from '../../utils/projectRoot.js';

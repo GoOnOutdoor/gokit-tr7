@@ -19,7 +19,7 @@ Fale em português, frases curtas, sem termo técnico. Faça só o que está aqu
 
 1. Rode `npm run atualizar`.
 2. Leia a última linha. Faça o que "Próximo passo" mandar.
-3. Se disser que a pasta não está instalada, vá para "Primeira vez".
+3. Se o "Próximo passo" ou a correção mandar rodar `npm run instalar` (pasta nova, sem `.env`), vá para "Primeira vez".
 
 ## No Windows (PowerShell)
 

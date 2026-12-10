@@ -16,7 +16,7 @@ Em qualquer texto visível ao atleta, é proibido:
 
 ## Mensagem de WhatsApp ao aluno
 
-Vale para toda mensagem pronta para o Wesley colar no WhatsApp (resposta, meta da semana, aviso
+Vale para toda mensagem pronta para o treinador colar no WhatsApp (resposta, meta da semana, aviso
 de treino montado). Pedido do coach em 2026-12-01.
 
 - Nunca usar lista com marcador (`•`, `-`, `*`) nem numerada.

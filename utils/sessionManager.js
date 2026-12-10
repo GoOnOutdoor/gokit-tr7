@@ -18,13 +18,9 @@ export function getStatePath(app, userId) {
   return path.join(STATE_DIR, filename);
 }
 
-export function treinusLoginCommand(profileId) {
-  return `npm run skill:treinus-login -- --profile-id=${profileId} --force`;
-}
-
 // Só chega aqui quando o login automático falhou (senha trocada, Treinus fora do ar).
 export function treinusLoginFailedMessage(profileId, erro) {
-  return `Sessão Treinus vencida e o login automático falhou (${erro.message}): precisa do Wesley, que confere a senha no .env e roda \`${treinusLoginCommand(profileId)}\`.`;
+  return `Sessão Treinus vencida e o login automático falhou (${erro.message}): confira a senha do Treinus no .env e rode \`npm run instalar\`.`;
 }
 
 /**

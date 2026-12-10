@@ -1,5 +1,3 @@
-// A última coisa que todo comando dos motores diz: o que fazer agora. O agente fraco lê isto
-// em vez de deduzir o fluxo.
 const PASSO_ERRO = 'leia o erro acima, diga ao treinador em uma frase o que houve e pare. Se o erro for de aluno, confira com npm run alunos. Não tente consertar sozinho; a lista de comandos está no AGENTS.md.';
 
 function publicar({ comando, arquivo, confirm, resultado }) {
@@ -22,7 +20,7 @@ export function proximoPasso({ motor, argv, resultado }) {
   const [nome, arquivo] = argv.filter((arg) => !arg.startsWith('--'));
   const confirm = argv.includes('--confirm');
   if (nome === 'contexto') {
-    return `escreva o Artefato no caminho de artifact_path, no formato da seção "Operação" do skills/motor-${motor === 'corrida' ? 'corrida' : 'forca'}/SKILL.md. Depois rode ${comando} validar <caminho>.`;
+    return `escreva o Artefato no caminho de artifact_path, no formato da seção "Operação" do skills/motor-${motor}/SKILL.md. Depois rode ${comando} validar <caminho>.`;
   }
   if (nome === 'validar') {
     return resultado.ok

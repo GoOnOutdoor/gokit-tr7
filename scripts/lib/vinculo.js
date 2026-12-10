@@ -1,10 +1,6 @@
-// Vínculo de aluno pelo nome: busca no Treinus do treinador e no MagmaFit da conta e grava no
-// cadastro local. Só o texto sai daqui; quem imprime e define o código de saída é o comando.
+import { normalizar } from '../../utils/texto.js';
 
-const normalizar = (texto) => String(texto ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-
-// Nome igual (sem acento nem maiúscula) vale mais que nome parecido; parecido = cada palavra
-// pedida é o começo de uma palavra do nome.
+// Nome igual vale mais que parecido: "Ana Lima" não pode trazer também "Ana Lima Souza".
 function candidatos(lista, nome) {
   const alvo = normalizar(nome);
   const exatos = lista.filter((item) => normalizar(item.nome) === alvo);
@@ -78,19 +74,19 @@ export async function vincular({ nome, treinusId, magmafitId, semMagmafit = fals
   const ambiguaMagmafit = noMagmafit.length > 1;
   if (ambiguaTreinus || ambiguaMagmafit) return pergunta({ noTreinus, noMagmafit, ambiguaTreinus, ambiguaMagmafit });
 
-  const [t] = noTreinus;
-  const [m] = noMagmafit;
-  const { id } = repo.register({ fullName: t.nome, treinus: t.id, magmafit: m?.id });
-  const forca = m
-    ? `MagmaFit: vinculado (${m.nome})`
+  const [alunoTreinus] = noTreinus;
+  const [alunoMagmafit] = noMagmafit;
+  const { id } = repo.register({ fullName: alunoTreinus.nome, treinus: alunoTreinus.id, magmafit: alunoMagmafit?.id });
+  const forca = alunoMagmafit
+    ? `MagmaFit: vinculado (${alunoMagmafit.nome})`
     : `MagmaFit: não encontrado${semMagmafit ? ' (pedido do treinador)' : ''}. A força fica indisponível para este aluno até ele existir no MagmaFit.`;
   return {
     ok: true,
     linhas: [
-      `Aluno vinculado: ${t.nome} (id ${id})`,
-      `Treinus: vinculado (${t.nome})`,
+      `Aluno vinculado: ${alunoTreinus.nome} (id ${id})`,
+      `Treinus: vinculado (${alunoTreinus.nome})`,
       forca,
-      `Próximo passo: rode npm run motor:corrida -- contexto --athlete-id=${id}${m ? ' e depois npm run motor:forca -- contexto com o mesmo id' : ' (força indisponível: avise o treinador)'}.`,
+      `Próximo passo: rode npm run motor:corrida -- contexto --athlete-id=${id}${alunoMagmafit ? ' e depois npm run motor:forca -- contexto com o mesmo id' : ' (força indisponível: avise o treinador)'}.`,
     ],
   };
 }
