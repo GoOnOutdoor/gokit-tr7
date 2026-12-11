@@ -12,7 +12,18 @@ const accountEmail = () => {
   return process.env.MAGMAFIT_EMAIL;
 };
 
-async function call(method, path, { token, body } = {}) {
+// GET com 5xx repete: o MagmaFit devolve 500 de vez em quando numa leitura que passa logo depois.
+async function call(method, path, opts = {}, tentativa = 1) {
+  try {
+    return await callOnce(method, path, opts);
+  } catch (error) {
+    if (method !== 'GET' || !(error.status >= 500) || tentativa >= 3) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 1500 * tentativa));
+    return call(method, path, opts, tentativa + 1);
+  }
+}
+
+async function callOnce(method, path, { token, body } = {}) {
   const res = await fetch(`${MAGMAFIT_API}${path}`, {
     method,
     headers: {
