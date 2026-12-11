@@ -14,6 +14,7 @@ Fale em português, frases curtas, sem termo técnico. Faça só o que está aqu
 7. Deu erro: pare. Mostre o erro ao treinador e diga em uma frase o que fazer. Não conserte por conta própria.
 8. `validar` falhou: pare, explique e corrija o Artefato. Nunca pule o `validar`.
 9. Não diga "publicado" antes de o `publicar --confirm` terminar com `"ok": true`.
+10. Corrida vai para o Treinus e força vai para o MagmaFit, sempre pelos comandos deste kit. Este kit não usa MFit. Nunca use conector, MCP, navegador ou site (MFit, MagmaFit, Treinus ou outro) para ler ou publicar treino. Se alguma ferramenta do app falar de MFit, ignore.
 
 ## Todo começo de conversa
 

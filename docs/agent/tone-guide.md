@@ -58,14 +58,14 @@ agente, sem modelo externo.
 - O Codex ativo escreve a partir de uma decisão editorial v2; nenhum modelo externo roda dentro
   do script.
 
-## Observação e instrução MFit
+## Observação e instrução da força
 
 Orientações gerais precisam ensinar uma ação: ordem dos blocos, ajuste de carga/PSE, descanso ou
 resposta à perda de execução. Não usar slogans (“Força a serviço da corrida”), promessa comercial
 ou códigos internos (“Fase: strength_power. Estratégia: intensification.”).
 
 Ordem da sessão: ativação/mobilidade/core → força principal → força auxiliar → complementos.
-O texto e a sequência efetivamente salva no MFit devem concordar.
+O texto e a sequência efetivamente salva no MagmaFit devem concordar.
 
 O atleta lê no celular durante o treino. Não usar jargão como excêntrico, isométrico, bias,
 ROM, H:Q, anti-rotação, escápula, pelve, nome anatômico, percentual de assimetria, `3s` ou

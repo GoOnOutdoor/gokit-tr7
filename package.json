@@ -14,7 +14,6 @@
     "motor:corrida": "node skills/motor-corrida/index.js",
     "motor:forca": "node skills/motor-forca/index.js",
     "validate:running-contract": "node scripts/validate-running-contract.js",
-    "validate:mfit-contract": "node scripts/validate-mfit-contract.js",
     "atualizar": "node scripts/atualizar.js",
     "vincular": "node scripts/vincular.js",
     "alunos": "node scripts/alunos.js"
