@@ -18,8 +18,16 @@ const PALAVRAS_VAZIAS = new Set(['c', 'com', 'de', 'da', 'do', 'das', 'dos', 'em
 const palavras = (value) => norm(value).split(/[^a-z0-9]+/)
   .filter((w) => w && !PALAVRAS_VAZIAS.has(w))
   .map((w) => w.replace(/(?<=.{4})es$/, '').replace(/(?<=.{3})s$/, ''))
+  .map((w) => w.replace(/(.)\1+/g, '$1'))
   .map((w) => (w === 'romeno' ? 'rdl' : w));
-const casa = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a)));
+const prefixoComum = (a, b) => {
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i += 1;
+  return i;
+};
+// "gorila" = "gorilla", "frontal" = "frontais", "halter" = "halteres".
+const casa = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a)))
+  || (prefixoComum(a, b) >= 5 && prefixoComum(a, b) >= Math.min(a.length, b.length) - 2);
 
 // O agente escreve "Remada unilateral com halteres"; a biblioteca tem "Remada Unilateral c/ Halter".
 export function buscarExercicios(busca, nomes, limite = 5) {

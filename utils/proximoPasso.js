@@ -1,10 +1,10 @@
-const PASSO_ERRO = 'leia o erro acima, diga ao treinador em uma frase o que houve e pare. Se o erro for de aluno, confira com npm run alunos. Não tente consertar sozinho; a lista de comandos está no AGENTS.md.';
+const PASSO_ERRO = 'veja a seção "Erros que você resolve" do AGENTS.md e resolva sozinho se o erro estiver lá (erro de aluno: confira com npm run alunos). Se não estiver, ou se falhar 3 vezes, mostre o erro ao treinador em uma frase e pare.';
 
 function publicar({ motor, comando, arquivo, confirm, resultado }) {
   if (!confirm && resultado.ok === false) {
     const nomes = motor === 'forca'
-      ? 'Exercício que não existe na biblioteca: troque pelo nome exato de um dos "parecidos" que serve ao equipamento do aluno, ou procure com '
-        + `${comando} exercicios --busca="<exercício>". Não peça ao treinador para cadastrar exercício. `
+      ? 'Exercício que não existe na biblioteca: troque sozinho, sem perguntar, pelo nome exato de um dos "parecidos" com a mesma função e o mesmo equipamento, ou procure com '
+        + `${comando} exercicios --busca="<exercício>". Não peça ao treinador para cadastrar exercício; no resumo, diga o que trocou. `
       : '';
     return `a simulação falhou: corrija no Artefato cada item de result.problems. ${nomes}Depois rode ${comando} validar ${arquivo} e simule de novo.`;
   }

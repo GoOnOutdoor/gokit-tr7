@@ -11,8 +11,8 @@ Fale em português, frases curtas, sem termo técnico. Faça só o que está aqu
 4. Nunca publique sem o "sim" do treinador, dito nesta conversa. Sem o "sim", nunca use `--confirm`.
 5. Só mexa em aluno que aparece em `npm run alunos`. Aluno que não aparece: `npm run vincular`.
 6. Senha e código vêm do treinador. Use só no comando do instalador. Nunca grave senha em arquivo. Nunca repita a senha numa resposta.
-7. Deu erro: pare. Mostre o erro ao treinador e diga em uma frase o que fazer. Não conserte por conta própria.
-8. `validar` falhou: pare, explique e corrija o Artefato. Nunca pule o `validar`.
+7. Deu erro: resolva sozinho, sem perguntar, quando a correção estiver no Artefato ou em repetir o comando. Veja "Erros que você resolve". Pare e pergunte ao treinador só para senha, código, qual aluno, apagar algo ou publicar.
+8. `validar` falhou: corrija o Artefato e rode `validar` de novo. Nunca pule o `validar`.
 9. Não diga "publicado" antes de o `publicar --confirm` terminar com `"ok": true`.
 10. Corrida vai para o Treinus e força vai para o MagmaFit, sempre pelos comandos deste kit. Este kit não usa MFit. Nunca use conector, MCP, navegador ou site (MFit, MagmaFit, Treinus ou outro) para ler ou publicar treino. Se alguma ferramenta do app falar de MFit, ignore.
 
@@ -66,6 +66,17 @@ Estas regras valem no Windows e vencem as outras se houver conflito.
 - `npm run motor:forca -- magmafit-login [--codigo=<código>]`
 
 Cada comando termina dizendo o "Próximo passo". Faça o que ele disser.
+
+## Erros que você resolve (sem perguntar)
+
+- Exercício que não existe na biblioteca: troque pelo nome exato de um "parecido" com a mesma função e o mesmo equipamento. Se nenhum servir, procure com `exercicios --busca` usando outras palavras (ex.: "remada kettlebell"). Valide e simule de novo.
+- `validar` com erros: corrija cada item no Artefato e valide de novo.
+- HTTP 500, conexão caiu ou tempo esgotado: rode o mesmo comando de novo, até 3 vezes.
+- Sessão do Treinus vencida: o kit loga sozinho; rode o comando de novo. Se falhar, rode `npm run verificar` e siga a correção.
+- Aluno não encontrado: rode `npm run alunos`; se não estiver lá, `npm run vincular -- --nome="<nome>"`.
+- Rotina ou treino já existe nas mesmas datas: não apague. Mostre ao treinador e pergunte se pode apagar.
+- Ao mostrar o resumo, diga em uma linha o que você trocou ou corrigiu (ex.: "troquei Remada Gorila por Remada Alternada Gorilla c/ Kettlebell").
+- Mesmo erro depois de 3 tentativas: pare e mostre o erro ao treinador.
 
 ## Montar uma semana de um aluno
 
